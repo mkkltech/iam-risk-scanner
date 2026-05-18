@@ -1,0 +1,31 @@
+## 🔍 IAM Permission Change Analysis
+
+| Category | Details |
+|---|---|
+{% if files_scanned %}| 📁 Files scanned | {{ files_scanned }} |
+{% endif %}| ➕ Permissions added | {{ added_count }} |
+| ➖ Permissions removed | {{ removed_count }} |
+| ⚠️ Overall risk | {{ risk_display }} |
+
+{% if added_actions %}<details><summary>➕ View added permissions ({{ added_actions | length }})</summary>
+
+{{ added_actions | map('backtick') | join(', ') }}
+
+</details>
+
+{% endif %}{% if removed_actions %}<details><summary>➖ View removed permissions ({{ removed_actions | length }})</summary>
+
+{{ removed_actions | map('backtick') | join(', ') }}
+
+</details>
+
+{% endif %}{% if findings %}### ⚠️ Potential Privilege Escalation
+
+| Risk | Permission | File | Description |
+|---|---|---|---|
+{% for finding in findings %}| {{ finding.risk_emoji }} {{ finding.risk }} | {{ finding.badge }} `{{ finding.display }}` | {{ finding.file_display }} | {{ finding.description }} |
+{% endfor %}
+{% else %}### ✅ No Privilege Escalation Risks Detected
+No known privilege escalation patterns found in the added permissions.
+{% endif %}---
+*Powered by [IAM Risk Scanner](https://github.com/marketplace/actions/iam-risk-scanner)*

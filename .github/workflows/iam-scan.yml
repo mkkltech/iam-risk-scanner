@@ -1,0 +1,25 @@
+name: Test IAM Permission Scan
+
+on:
+  pull_request:
+    paths:
+      - "**.tf"
+      - "**.yaml"
+      - "**.yml"
+      - "**.json"
+
+jobs:
+  iam-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pull-requests: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./  # points to action.yml in root of this repo
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          severity-threshold: HIGH
+          fail-on-findings: false  # report-only mode
