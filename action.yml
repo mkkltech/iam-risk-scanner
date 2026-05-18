@@ -1,0 +1,25 @@
+name: IAM Permission Scanner
+description: Scans Terraform and CloudFormation for IAM permission changes and privilege escalation risks
+author: iam-risk-scanner
+
+inputs:
+  github-token:
+    description: GitHub token for posting PR comments
+    required: true
+  severity-threshold:
+    description: Minimum risk level to fail the check (MEDIUM or HIGH). HIGH fails only on HIGH findings; MEDIUM fails on MEDIUM or HIGH.
+    default: HIGH
+  fail-on-findings:
+    description: Whether to fail the action when findings meet the severity threshold. Set to 'false' for report-only mode.
+    default: 'true'
+  pr-number:
+    description: PR number (auto-detected in most cases)
+    required: false
+
+runs:
+  using: docker
+  image: Dockerfile
+
+branding:
+  icon: shield
+  color: red

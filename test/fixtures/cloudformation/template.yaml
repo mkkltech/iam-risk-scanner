@@ -1,0 +1,26 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Resources:
+  ExamplePolicy:
+    Type: AWS::IAM::Policy
+    Properties:
+      PolicyName: ExamplePolicy
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Action:
+              - iam:CreateUser
+              - iam:CreateAccessKey
+            Resource: "*"
+
+  # Wildcard example — full admin wildcard (*)
+  WildcardPolicy:
+    Type: AWS::IAM::Policy
+    Properties:
+      PolicyName: WildcardPolicy
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Action: "*"
+            Resource: "*"

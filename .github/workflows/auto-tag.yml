@@ -1,0 +1,36 @@
+name: Auto-tag Dependabot merge
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+
+jobs:
+  auto-tag:
+    if: github.event.pull_request.merged == true && github.actor == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Bump patch version and push tags
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          latest=$(git describe --tags --abbrev=0 2>/dev/null || echo "v1.0.0")
+          version="${latest#v}"
+          major=$(echo "$version" | cut -d. -f1)
+          minor=$(echo "$version" | cut -d. -f2)
+          patch=$(echo "$version" | cut -d. -f3)
+          new_tag="v${major}.${minor}.$((patch + 1))"
+
+          echo "Bumping $latest → $new_tag"
+
+          git tag "$new_tag"
+          git tag -f "v${major}"
+          git push origin "$new_tag"
+          git push --force origin "v${major}"
