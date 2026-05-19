@@ -88,6 +88,7 @@ Each finding includes a **MITRE ATT&CK** technique link:
 
 ## Known Limitations
 
+- Does not evaluate resource scope — a permission scoped to `*` and one scoped to a specific ARN are treated identically
 - Does not resolve Terraform variable references (e.g. `policy = var.policy_doc`) — these are silently skipped
 - Does not evaluate `Deny` statements — an `Allow` with a corresponding `Deny` may still be flagged
 - GitHub Enterprise Server is not supported (uses `api.github.com` only)
